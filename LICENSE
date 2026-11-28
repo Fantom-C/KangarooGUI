@@ -1,0 +1,39 @@
+KangarooGUI — Pollard's kangaroo method for secp256k1 (Windows GUI, CUDA + CPU)
+Copyright (C) 2026 KangarooGUI contributors
+
+--------------------------------------------------------------------------
+GNU GENERAL PUBLIC LICENSE, version 3 or later
+--------------------------------------------------------------------------
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General
+Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
+
+The full license text is available at:
+  https://www.gnu.org/licenses/gpl-3.0.txt
+
+--------------------------------------------------------------------------
+Third-party code
+--------------------------------------------------------------------------
+
+* lib/Int.cpp, lib/IntMod.cpp, lib/IntGroup.cpp, lib/Random.cpp,
+  lib/Timer.cpp, lib/SerialPort.cpp, lib/PRND/mersenne-twister.cpp,
+  lib/GPU/GPUMath.h, lib/xoroshiro256SS.h, lib/SplittableRandom.h
+  come from VanitySearch by Jean Luc PONS (GPLv3) —
+  https://github.com/JeanLucPons/VanitySearch
+  (GPU modular arithmetic: _ModInv / _ModMult / _ModSqr building blocks)
+
+* The jump-table idea, the scalar-circle/histogram visualisation and the
+  Tame/Wild placement scheme follow the original web page webKang.html.
+
+Because the program links GPLv3 code, the whole project is distributed
+under the GNU General Public License v3.0 (or later).

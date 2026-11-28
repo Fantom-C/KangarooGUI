@@ -1,0 +1,31 @@
+# build output
+bin/
+obj/
+build/
+out/
+
+# binaries / objects
+*.exe
+*.obj
+*.o
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.ptx
+*.cubin
+*.fatbin
+
+# run artifacts
+found.txt
+selftest_report.txt
+selftest_done.txt
+selftest_err.txt
+*.log
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.sln
+*.vcxproj
