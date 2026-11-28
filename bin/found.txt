@@ -1,0 +1,14 @@
+﻿=== 2026-11-28 20:53:18 ===
+key_dec  : 11111
+key_hex  : 0x2B67
+range_min: 0x2000
+range_max: 0x4000
+Q_x      : 0x87815E7CD1E5E88EEB882B23955DE59AD63F14FD457A8D964B47A611B3E40043
+Q_y      : 0xCA82343D8E2EFF9E314ABABB15CD03C96FE6660C421AF87663500D49ADE0D492
+engine   : GPU, DP GPU, K=16, dp=2, J=16, tame=4096, wild=4096, dir=R
+iter     : 1
+jumps    : 8192
+time_s   : 0.009
+speed    : 955826 /s
+verify   : OK
+
