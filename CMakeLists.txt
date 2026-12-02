@@ -5,7 +5,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CUDA_STANDARD 17)
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-  set(CMAKE_CUDA_ARCHITECTURES 75)      # GTX 16xx / RTX 20xx; raise for newer cards
+  # Turing .. Blackwell (Pascal/Maxwell/Volta are unsupported by CUDA 13+).
+  # The binary is a fat one: one file runs on GTX 16xx/RTX 20xx, RTX 30xx,
+  # RTX 40xx, H100 and RTX 50xx. Pass -DCMAKE_CUDA_ARCHITECTURES=... to trim.
+  set(CMAKE_CUDA_ARCHITECTURES 75 80 86 89 90 100 120)
 endif()
 
 find_package(CUDAToolkit REQUIRED)
@@ -25,10 +28,6 @@ add_executable(KangarooGUI WIN32
   ${LIB_DIR}/Int.cpp
   ${LIB_DIR}/IntMod.cpp
   ${LIB_DIR}/IntGroup.cpp
-  ${LIB_DIR}/Random.cpp
-  ${LIB_DIR}/Timer.cpp
-  ${LIB_DIR}/SerialPort.cpp
-  ${LIB_DIR}/PRND/mersenne-twister.cpp
 )
 
 set_source_files_properties(${SRC_DIR}/GpuEngine.cu PROPERTIES LANGUAGE CUDA)
@@ -47,7 +46,7 @@ if(MSVC)
 endif()
 
 target_link_libraries(KangarooGUI PRIVATE
-  CUDA::cudart
+  CUDA::cudart_static
   user32
   gdi32
   comctl32

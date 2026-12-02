@@ -1,5 +1,5 @@
 # build output
-bin/
+bin/*
 obj/
 build/
 out/
@@ -21,6 +21,9 @@ found.txt
 selftest_report.txt
 selftest_done.txt
 selftest_err.txt
+gpu_bench.txt
+ec_bench.txt
+e2e*.txt
 *.log
 
 # IDE
@@ -29,3 +32,9 @@ selftest_err.txt
 *.user
 *.sln
 *.vcxproj
+
+# ...but the prebuilt binary and the self-test launcher are part of the repo
+# (must come last: git applies these rules in order, later ones win)
+!bin/KangarooGUI.exe
+!bin/run_selftest.ps1
+

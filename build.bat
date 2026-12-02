@@ -53,31 +53,32 @@ cl %CFLAGS% %INC% /c "%~dp0src\Solver.cpp"    /Fo"%~dp0obj\Solver.obj"    || got
 cl %CFLAGS% %INC% /c "%~dp0src\Selftest.cpp"  /Fo"%~dp0obj\Selftest.obj"  || goto :fail
 cl %CFLAGS% %INC% /c "%~dp0src\GuiMain.cpp"   /Fo"%~dp0obj\GuiMain.obj"   || goto :fail
 
-echo [2/3] compiling lib/Int + Random + Timer...
+echo [2/3] compiling lib/Int (big integer + field)...
 cl %CFLAGS% %INC% /c "%~dp0lib\Int.cpp"       /Fo"%~dp0obj\Int.obj"       || goto :fail
 cl %CFLAGS% %INC% /c "%~dp0lib\IntMod.cpp"    /Fo"%~dp0obj\IntMod.obj"    || goto :fail
 cl %CFLAGS% %INC% /c "%~dp0lib\IntGroup.cpp"  /Fo"%~dp0obj\IntGroup.obj"  || goto :fail
-cl %CFLAGS% %INC% /c "%~dp0lib\Random.cpp"    /Fo"%~dp0obj\Random.obj"    || goto :fail
-cl %CFLAGS% %INC% /c "%~dp0lib\PRND\mersenne-twister.cpp" /Fo"%~dp0obj\mersenne-twister.obj" || goto :fail
-cl %CFLAGS% %INC% /c "%~dp0lib\Timer.cpp"     /Fo"%~dp0obj\Timer.obj"     || goto :fail
-cl %CFLAGS% %INC% /c "%~dp0lib\SerialPort.cpp" /Fo"%~dp0obj\SerialPort.obj" || goto :fail
 
 echo [3/3] compiling CUDA kernel...
 "%CUDA_PATH%\bin\nvcc.exe" -O3 -std=c++17 -DWIN64 -D_CRT_SECURE_NO_WARNINGS -DNOMINMAX ^
   -I"%~dp0src" -I"%~dp0lib" -I"%~dp0lib\GPU" ^
-  -gencode arch=compute_75,code=sm_75 -gencode arch=compute_75,code=compute_75 ^
+  -gencode arch=compute_75,code=sm_75 ^
+  -gencode arch=compute_80,code=sm_80 ^
+  -gencode arch=compute_86,code=sm_86 ^
+  -gencode arch=compute_89,code=sm_89 ^
+  -gencode arch=compute_90,code=sm_90 ^
+  -gencode arch=compute_100,code=sm_100 ^
+  -gencode arch=compute_120,code=sm_120 ^
+  -gencode arch=compute_120,code=compute_120 ^
   -Xcompiler "/EHsc /O2 /MD /utf-8" ^
   -c "%~dp0src\GpuEngine.cu" -o "%~dp0obj\GpuEngine.obj" || goto :fail
 
-echo linking...
+echo linking (static CUDA runtime)...
 link /NOLOGO /OUT:"%~dp0bin\KangarooGUI.exe" /SUBSYSTEM:WINDOWS /MACHINE:X64 ^
   "%~dp0obj\EC.obj" "%~dp0obj\Rng.obj" "%~dp0obj\I18n.obj" "%~dp0obj\CpuJumper.obj" "%~dp0obj\Solver.obj" ^
   "%~dp0obj\Selftest.obj" "%~dp0obj\GuiMain.obj" "%~dp0obj\GpuEngine.obj" ^
   "%~dp0obj\Int.obj" "%~dp0obj\IntMod.obj" "%~dp0obj\IntGroup.obj" ^
-  "%~dp0obj\Random.obj" "%~dp0obj\mersenne-twister.obj" ^
-  "%~dp0obj\Timer.obj" "%~dp0obj\SerialPort.obj" ^
-  "%CUDA_PATH%\lib\x64\cudart.lib" ^
-  user32.lib gdi32.lib comctl32.lib advapi32.lib bcrypt.lib ^
+  "%CUDA_PATH%\lib\x64\cudart_static.lib" ^
+  user32.lib gdi32.lib comctl32.lib advapi32.lib bcrypt.lib /NODEFAULTLIB:LIBCMT ^
   || goto :fail
 
 echo.
