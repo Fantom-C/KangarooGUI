@@ -25,15 +25,18 @@ The full license text is available at:
 Third-party code
 --------------------------------------------------------------------------
 
-* lib/Int.cpp, lib/IntMod.cpp, lib/IntGroup.cpp, lib/Random.cpp,
-  lib/Timer.cpp, lib/SerialPort.cpp, lib/PRND/mersenne-twister.cpp,
-  lib/GPU/GPUMath.h, lib/xoroshiro256SS.h, lib/SplittableRandom.h
-  come from VanitySearch by Jean Luc PONS (GPLv3) —
+* lib/Int.cpp, lib/Int.h, lib/IntMod.cpp, lib/IntGroup.cpp, lib/IntGroup.h
+  and lib/GPU/GPUMath.h come from VanitySearch by Jean Luc PONS (GPLv3) —
   https://github.com/JeanLucPons/VanitySearch
-  (GPU modular arithmetic: _ModInv / _ModMult / _ModSqr building blocks)
+  (big-integer arithmetic, modular reduction and the GPU modular arithmetic
+  building blocks: _ModInv / _ModMult / _ModSqr)
 
-* The jump-table idea, the scalar-circle/histogram visualisation and the
-  Tame/Wild placement scheme follow the original web page webKang.html.
+* The jump-table layout, the tame/wild placement scheme and the scalar-circle
+  visualisation follow the original web page webKang.html.
+
+* The cycle handling (detect a repeated point and append one large escape
+  jump) follows RCKangaroo by RetiredCoder —
+  https://github.com/RetiredCoder/RCKangaroo
 
 Because the program links GPLv3 code, the whole project is distributed
 under the GNU General Public License v3.0 (or later).
